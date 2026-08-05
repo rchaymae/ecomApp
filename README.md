@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## E-commerce mini app (React + Spring Boot)
 
 ### Stack
@@ -62,3 +63,7 @@ Frontend runs at `http://localhost:5173`.
 - **POST/PUT/DELETE** `/api/products` (admin only; `Authorization: Bearer <token>`)
 - **GET/POST** `/api/orders` (auth required)
 
+=======
+# ecomApp
+Full Stack E-commerce application built with Spring Boot, React, PostgreSQL, Docker, and AWS.
+>>>>>>> a0d03ebaf535e5ecd26f592f7ec2062f4bdb9341
