@@ -1,0 +1,7 @@
+package com.example.ecom.auth;
+
+public enum Role {
+  USER,
+  ADMIN
+}
+
