@@ -3,8 +3,10 @@ package com.example.ecom.orders;
 import com.example.ecom.orders.dto.OrderDtos;
 import com.example.ecom.products.ProductRepository;
 import jakarta.validation.Valid;
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.security.core.Authentication;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -29,6 +31,7 @@ public class OrderController {
   }
 
   @PostMapping
+  @Transactional
   public OrderDtos.OrderResponse create(@Valid @RequestBody OrderDtos.CreateOrderRequest req, Authentication auth) {
     String email = (String) auth.getPrincipal();
     var order = new OrderEntity(email);
@@ -59,7 +62,10 @@ public class OrderController {
         o.getCreatedAt(),
         o.getItems().stream()
             .map(i -> new OrderDtos.OrderItemResponse(i.getProductId(), i.getProductName(), i.getUnitPrice(), i.getQuantity()))
-            .toList());
+            .toList(),
+        o.getItems().stream()
+            .map(i -> i.getUnitPrice().multiply(BigDecimal.valueOf(i.getQuantity())))
+            .reduce(BigDecimal.ZERO, BigDecimal::add));
   }
 }
 

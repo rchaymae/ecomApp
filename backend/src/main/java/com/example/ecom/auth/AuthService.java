@@ -18,11 +18,12 @@ public class AuthService {
   }
 
   public AuthDtos.AuthResponse register(AuthDtos.RegisterRequest req) {
-    if (users.existsByEmail(req.email())) {
+    String email = req.email().toLowerCase();
+    if (users.existsByEmail(email)) {
       throw new IllegalArgumentException("Email already registered");
     }
-    Role role = parseRole(req.role());
-    var user = new UserAccount(req.email().toLowerCase(), passwordEncoder.encode(req.password()), role);
+    // Public registration always creates a USER; ADMIN accounts are seeded only.
+    var user = new UserAccount(email, passwordEncoder.encode(req.password()), Role.USER);
     users.save(user);
     String token = jwtService.createAccessToken(user.getEmail(), user.getRole().name());
     return new AuthDtos.AuthResponse(token, "Bearer");
@@ -37,15 +38,6 @@ public class AuthService {
     }
     String token = jwtService.createAccessToken(user.getEmail(), user.getRole().name());
     return new AuthDtos.AuthResponse(token, "Bearer");
-  }
-
-  private Role parseRole(String role) {
-    if (role == null || role.isBlank()) return Role.USER;
-    try {
-      return Role.valueOf(role.trim().toUpperCase());
-    } catch (Exception e) {
-      return Role.USER;
-    }
   }
 }
 
