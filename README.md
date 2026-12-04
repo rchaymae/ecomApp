@@ -1,4 +1,6 @@
-<<<<<<< HEAD
+# ecomApp
+Full Stack E-commerce application built with Spring Boot, React, PostgreSQL, Docker, and AWS.
+
 ## E-commerce mini app (React + Spring Boot)
 
 ### Stack
@@ -47,6 +49,8 @@ npm run dev
 
 Frontend runs at `http://localhost:5173`.
 
+The API base URL defaults to `http://localhost:8080`; override it with `VITE_API_URL` (e.g. `VITE_API_URL=http://localhost:8103 npm run dev`).
+
 ---
 
 ## Demo accounts
@@ -61,9 +65,4 @@ Frontend runs at `http://localhost:5173`.
 - **POST** `/api/auth/login` → `{ email, password }` → `{ accessToken, tokenType }`
 - **GET** `/api/products` (public)
 - **POST/PUT/DELETE** `/api/products` (admin only; `Authorization: Bearer <token>`)
-- **GET/POST** `/api/orders` (auth required)
-
-=======
-# ecomApp
-Full Stack E-commerce application built with Spring Boot, React, PostgreSQL, Docker, and AWS.
->>>>>>> a0d03ebaf535e5ecd26f592f7ec2062f4bdb9341
+- **GET/POST** `/api/orders` (auth required; order `total` is computed server-side)
