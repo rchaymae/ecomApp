@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { apiError } from "../lib/api";
 
 export function RegisterPage() {
   const auth = useAuth();
@@ -27,8 +28,8 @@ export function RegisterPage() {
           try {
             await auth.register(email, password);
             nav("/products");
-          } catch (err: any) {
-            setError(err?.response?.data?.error ?? "Registration failed");
+          } catch (err) {
+            setError(apiError(err, "Registration failed"));
           } finally {
             setLoading(false);
           }

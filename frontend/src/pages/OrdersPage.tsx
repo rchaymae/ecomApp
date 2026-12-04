@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../lib/api";
+import { api, apiError } from "../lib/api";
 
 type OrderItem = {
   productId: number;
@@ -12,6 +12,7 @@ type Order = {
   id: number;
   createdAt: string;
   items: OrderItem[];
+  total: number;
 };
 
 export function OrdersPage() {
@@ -25,8 +26,8 @@ export function OrdersPage() {
     try {
       const res = await api.get("/api/orders");
       setItems(res.data as Order[]);
-    } catch (err: any) {
-      setError(err?.response?.data?.error ?? "Failed to load orders");
+    } catch (err) {
+      setError(apiError(err, "Failed to load orders"));
     } finally {
       setLoading(false);
     }
@@ -81,6 +82,10 @@ export function OrdersPage() {
                     </div>
                   </div>
                 ))}
+              </div>
+              <div className="mt-2 flex items-center justify-between border-t border-slate-200 pt-3 text-sm dark:border-slate-800">
+                <div className="text-slate-600 dark:text-slate-300">Total</div>
+                <div className="font-semibold">${Number(o.total).toFixed(2)}</div>
               </div>
             </div>
           ))}

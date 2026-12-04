@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { api } from "../lib/api";
+import { api, apiError } from "../lib/api";
 import { useAuth } from "../auth/AuthContext";
 import { useCart } from "../cart/CartContext";
 
@@ -34,8 +34,8 @@ export function ProductsPage() {
     try {
       const res = await api.get("/api/products");
       setItems(res.data as Product[]);
-    } catch (err: any) {
-      setError(err?.response?.data?.error ?? "Failed to load products");
+    } catch (err) {
+      setError(apiError(err, "Failed to load products"));
     } finally {
       setLoading(false);
     }
@@ -185,8 +185,8 @@ export function ProductsPage() {
                           await api.post("/api/orders", { items: [{ productId: p.id, quantity: 1 }] });
                           await load();
                           alert("Order placed (qty 1). View it in Orders.");
-                        } catch (err: any) {
-                          alert(err?.response?.data?.error ?? "Order failed");
+                        } catch (err) {
+                          alert(apiError(err, "Order failed"));
                         }
                       }}
                       className="rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:from-orange-700 hover:to-amber-600 disabled:cursor-not-allowed disabled:opacity-40 dark:from-orange-500 dark:to-amber-400"

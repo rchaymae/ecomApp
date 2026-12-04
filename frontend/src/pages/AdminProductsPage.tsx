@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { api } from "../lib/api";
+import { api, apiError } from "../lib/api";
 
 type Product = {
   id: number;
@@ -31,8 +31,8 @@ export function AdminProductsPage() {
     try {
       const res = await api.get("/api/products");
       setItems(res.data as Product[]);
-    } catch (err: any) {
-      setError(err?.response?.data?.error ?? "Failed to load products");
+    } catch (err) {
+      setError(apiError(err, "Failed to load products"));
     } finally {
       setLoading(false);
     }
@@ -82,8 +82,8 @@ export function AdminProductsPage() {
               });
               setDraft(empty);
               await load();
-            } catch (err: any) {
-              alert(err?.response?.data?.error ?? "Create failed");
+            } catch (err) {
+              alert(apiError(err, "Create failed"));
             } finally {
               setSaving(false);
             }
@@ -192,8 +192,8 @@ function ProductRow({ product, onChanged }: { product: Product; onChanged: () =>
               try {
                 await api.delete(`/api/products/${product.id}`);
                 await onChanged();
-              } catch (err: any) {
-                alert(err?.response?.data?.error ?? "Delete failed");
+              } catch (err) {
+                alert(apiError(err, "Delete failed"));
               } finally {
                 setBusy(false);
               }
@@ -220,8 +220,8 @@ function ProductRow({ product, onChanged }: { product: Product; onChanged: () =>
               });
               setEditing(false);
               await onChanged();
-            } catch (err: any) {
-              alert(err?.response?.data?.error ?? "Update failed");
+            } catch (err) {
+              alert(apiError(err, "Update failed"));
             } finally {
               setBusy(false);
             }

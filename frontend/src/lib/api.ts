@@ -2,7 +2,7 @@ import axios from "axios";
 import { getToken } from "./storage";
 
 export const api = axios.create({
-  baseURL: "http://localhost:8080",
+  baseURL: import.meta.env.VITE_API_URL ?? "http://localhost:8080",
 });
 
 api.interceptors.request.use((config) => {
@@ -14,3 +14,9 @@ api.interceptors.request.use((config) => {
   return config;
 });
 
+export function apiError(err: unknown, fallback: string): string {
+  if (axios.isAxiosError<{ error?: string }>(err)) {
+    return err.response?.data?.error ?? fallback;
+  }
+  return fallback;
+}

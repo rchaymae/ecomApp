@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
+import { apiError } from "../lib/api";
 
 export function LoginPage() {
   const auth = useAuth();
@@ -26,8 +27,8 @@ export function LoginPage() {
           try {
             await auth.login(email, password);
             nav("/products");
-          } catch (err: any) {
-            setError(err?.response?.data?.error ?? "Login failed");
+          } catch (err) {
+            setError(apiError(err, "Login failed"));
           } finally {
             setLoading(false);
           }

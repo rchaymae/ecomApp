@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../auth/AuthContext";
 import { useCart } from "../cart/CartContext";
-import { api } from "../lib/api";
+import { api, apiError } from "../lib/api";
 
 function money(n: number) {
   return n.toFixed(2);
@@ -125,8 +125,8 @@ export function CartDrawer() {
                   cart.clear();
                   cart.close();
                   nav("/orders");
-                } catch (err: any) {
-                  setError(err?.response?.data?.error ?? "Checkout failed");
+                } catch (err) {
+                  setError(apiError(err, "Checkout failed"));
                 } finally {
                   setBusy(false);
                 }
